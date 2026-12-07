@@ -1,1 +1,4 @@
 node_modules
+# local settings (TURN credentials etc.)
+.env
+.env.local

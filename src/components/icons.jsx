@@ -94,3 +94,26 @@ export const ChatLogoIcon = (p) => (
     <path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
   </svg>
 );
+export const MicIcon = (p) => (
+  <svg {...base} {...p}>
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+  </svg>
+);
+export const MicOffIcon = (p) => (
+  <svg {...base} {...p}>
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18" />
+  </svg>
+);
+export const VideoOffIcon = (p) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="6" width="12" height="12" rx="3" />
+    <path d="m15 11 6-3.5v9L15 13M3 3l18 18" />
+  </svg>
+);
+export const FlipCameraIcon = (p) => (
+  <svg {...base} {...p}>
+    <path d="M20 12a8 8 0 0 0-14-5.3L4 9M4 4v5h5M4 12a8 8 0 0 0 14 5.3L20 15M20 20v-5h-5" />
+  </svg>
+);

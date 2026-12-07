@@ -42,6 +42,10 @@ export default {
           "0%": { boxShadow: "0 0 0 0 rgba(34,197,94,0.55)" },
           "70%, 100%": { boxShadow: "0 0 0 6px rgba(34,197,94,0)" },
         },
+        callring: {
+          "0%": { boxShadow: "0 0 0 0 rgba(124,108,242,0.55)" },
+          "70%, 100%": { boxShadow: "0 0 0 34px rgba(124,108,242,0)" },
+        },
       },
       animation: {
         pop: "pop 0.2s ease-out both",
@@ -51,6 +55,7 @@ export default {
         toast: "toast 0.25s ease-out both",
         dot: "dot 1.2s infinite ease-in-out",
         ring: "ring 2.4s ease-out infinite",
+        callring: "callring 1.8s ease-out infinite",
       },
     },
   },

@@ -97,6 +97,10 @@ export default function ChatRoom({
   onStopTyping,
   onLeave,
   notify,
+  onCall,
+  onJoinCall,
+  activeCall,
+  inCall,
 }) {
   const [text, setText] = useState("");
   const [emojiOpen, setEmojiOpen] = useState(false);
@@ -254,7 +258,7 @@ export default function ChatRoom({
           </span>
         </div>
         <button
-          onClick={() => notify("Voice calls aren’t available yet.")}
+          onClick={() => onCall("audio")}
           title="Voice call"
           aria-label="Voice call"
           className={headBtn}
@@ -262,7 +266,7 @@ export default function ChatRoom({
           <PhoneIcon />
         </button>
         <button
-          onClick={() => notify("Video calls aren’t available yet.")}
+          onClick={() => onCall("video")}
           title="Video call"
           aria-label="Video call"
           className={headBtn}
@@ -297,6 +301,26 @@ export default function ChatRoom({
           )}
         </div>
       </header>
+
+      {activeCall && !inCall && (
+        <div className="z-10 flex animate-fade items-center gap-3 border-b border-ink-700 bg-brand-600/15 px-3 py-2.5 md:px-4">
+          <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-online/20 text-online">
+            {activeCall.mode === "video" ? <VideoIcon className="h-[18px] w-[18px]" /> : <PhoneIcon className="h-[18px] w-[18px]" />}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[13.5px] font-semibold leading-tight">
+              {activeCall.mode === "video" ? "Video" : "Voice"} call in progress
+            </p>
+            <p className="truncate text-xs text-slate-400">Join to talk with the group</p>
+          </div>
+          <button
+            onClick={onJoinCall}
+            className="flex-none rounded-xl bg-online px-4 py-2 text-sm font-semibold text-white transition hover:brightness-110 active:scale-95"
+          >
+            Join
+          </button>
+        </div>
+      )}
 
       <div
         ref={listRef}

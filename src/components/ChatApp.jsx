@@ -3,7 +3,9 @@ import Sidebar from "./Sidebar";
 import ChatRoom from "./ChatRoom";
 import JoinGroup from "./JoinGroup";
 import Logo from "./Logo";
+import CallScreen from "./CallScreen";
 import useChat from "../hooks/useChat";
+import useCall from "../hooks/useCall";
 import { APP_NAME } from "../utils";
 
 export default function ChatApp({ profile, onLogout }) {
@@ -18,6 +20,16 @@ export default function ChatApp({ profile, onLogout }) {
     timer.current = setTimeout(() => setToast(null), 2600);
   }, []);
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  const roomNames = chat.chats.map((c) => c.name);
+  const callApi = useCall({
+    socket: chat.socket,
+    connected: chat.connected,
+    me: profile.username,
+    myName: profile.name || profile.username,
+    rooms: roomNames,
+    notify,
+  });
 
   const current = chat.chats.find((c) => c.name === chat.active);
   const { stopTyping, notifyTyping, sendText, sendMedia, leaveRoom } = chat;
@@ -51,6 +63,10 @@ export default function ChatApp({ profile, onLogout }) {
           onStopTyping={handleStop}
           onLeave={() => leaveRoom(current.name)}
           notify={notify}
+          onCall={(mode) => callApi.startCall(current.name, mode)}
+          onJoinCall={() => callApi.joinActive(current.name)}
+          activeCall={callApi.activeCalls[current.name]}
+          inCall={callApi.call?.room === current.name}
         />
       ) : (
         <section className="hidden flex-col items-center justify-center bg-ink-950 p-6 text-center md:flex">
@@ -78,10 +94,12 @@ export default function ChatApp({ profile, onLogout }) {
         />
       )}
 
+      <CallScreen api={callApi} />
+
       {toast && (
         <div
           role="status"
-          className="fixed bottom-7 left-1/2 z-[60] animate-toast rounded-xl border border-ink-500/60 bg-ink-700 px-4 py-2.5 text-sm shadow-2xl shadow-black/60"
+          className="fixed bottom-7 left-1/2 z-[90] animate-toast rounded-xl border border-ink-500/60 bg-ink-700 px-4 py-2.5 text-sm shadow-2xl shadow-black/60"
         >
           {toast}
         </div>

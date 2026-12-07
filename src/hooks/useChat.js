@@ -60,6 +60,7 @@ export default function useChat(profile) {
   const [presence, setPresence] = useState({});
   const [typing, setTyping] = useState({});
   const [connected, setConnected] = useState(false);
+  const [socket, setSocket] = useState(null); // shared with the call hook
   const [visible, setVisible] = useState(!document.hidden);
 
   const socketRef = useRef(null);
@@ -225,6 +226,7 @@ export default function useChat(profile) {
 
     socket.on("connect", () => {
       setConnected(true);
+      setSocket(socket);
       roomsRef.current.forEach((r) => socket.emit("join", r));
       announce(true);
     });
@@ -432,6 +434,7 @@ export default function useChat(profile) {
     active,
     setActive: selectChat,
     connected,
+    socket,
     onlineEveryone,
     joinRoom,
     leaveRoom,

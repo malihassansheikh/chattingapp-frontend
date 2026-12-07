@@ -13,6 +13,33 @@ export const SOCKET_URL = /^(https?|wss?):\/\//.test(RAW_URL)
 
 export const MAX_MEDIA_BYTES = 5 * 1024 * 1024;
 
+// ---- audio / video calls ----
+// STUN finds the public address of each device. TURN relays the call when a
+// direct connection is impossible (many mobile networks). Put your TURN
+// details in .env (see .env.example); without them calls still work on most
+// home / office networks.
+const TURN_URL = import.meta.env.VITE_TURN_URL;
+export const ICE_SERVERS = [
+  { urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] },
+  ...(TURN_URL
+    ? [
+        {
+          urls: TURN_URL.split(",").map((u) => u.trim()).filter(Boolean),
+          username: import.meta.env.VITE_TURN_USERNAME || "",
+          credential: import.meta.env.VITE_TURN_CREDENTIAL || "",
+        },
+      ]
+    : []),
+];
+
+export const formatDuration = (ms) => {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = String(Math.floor((total % 3600) / 60)).padStart(h ? 2 : 1, "0");
+  const s = String(total % 60).padStart(2, "0");
+  return h ? `${h}:${m}:${s}` : `${m}:${s}`;
+};
+
 export const uid = () =>
   Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 
